@@ -1,0 +1,77 @@
+@use '@angular/material' as mat;
+
+$primary: mat.define-palette(mat.$indigo-palette);
+$accent:  mat.define-palette(mat.$amber-palette, A200, A100, A400);
+$theme:   mat.define-light-theme((
+  color:       (primary: $primary, accent: $accent),
+  typography:  mat.define-typography-config(),
+  density:     0
+));
+
+@include mat.core();
+@include mat.all-component-themes($theme);
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.page-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h1 { font-size: 1.75rem; font-weight: 500; }
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  .stat-value { font-size: 2rem; font-weight: 600; color: #3f51b5; }
+  .stat-label { font-size: 0.85rem; color: #666; margin-top: 4px; }
+}
+
+.status-chip {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &.Active    { background: #e8f5e9; color: #2e7d32; }
+  &.Completed { background: #e3f2fd; color: #1565c0; }
+  &.OnHold    { background: #fff3e0; color: #e65100; }
+  &.Draft     { background: #f5f5f5; color: #616161; }
+  &.Sent      { background: #e3f2fd; color: #1565c0; }
+  &.Paid      { background: #e8f5e9; color: #2e7d32; }
+  &.Overdue   { background: #ffebee; color: #c62828; }
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 220px;
+  padding-top: 64px;
+}
